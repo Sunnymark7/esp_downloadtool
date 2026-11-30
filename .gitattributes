@@ -1,0 +1,2 @@
+# 签名驱动的 INF、CAT、二进制及清单必须保留厂商原始字节，禁止换行转换。
+assets/drivers/** -text -diff

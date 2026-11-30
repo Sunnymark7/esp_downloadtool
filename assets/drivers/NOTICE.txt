@@ -1,0 +1,11 @@
+USB driver packages included unchanged for Windows x64.
+
+ST-LINK: Copyright STMicroelectronics. ST driver 2.02, sourced from the installed Keil ARM/STLink/USBDriver package. Use only with genuine compatible ST devices. Refer to the bundled ST-SLA0048.txt and original files. Official driver page: https://www.st.com/en/development-tools/stsw-link009.html
+
+J-Link: Copyright SEGGER Microcontroller GmbH. USB driver files from installed J-Link V9.54, for SEGGER J-Link or authorized OEM products only. The SEGGER SDK FAQ permits distribution of J-Link USB drivers as part of an application to end users free of charge. Other J-Link tools are not redistributed here. https://www.segger.com/products/debug-probes/j-link/tools/j-link-sdk/
+
+CH340 / CH341: Copyright Nanjing QinHeng Microelectronics (WCH). Original Windows driver files from WCH's CH341SER.ZIP (INF DriverVer 09/16/2024, 3.9.2024.09). WCH permits integration and redistribution: https://www.wch.cn/downloads/CH341SER_ZIP.html . Official mirror: https://github.com/WCH-IC/download/releases/tag/CH341 . The original signed catalog is included; no WCH installer executable is included.
+
+Microsoft co-installers in the original vendor driver packages remain unmodified. Copyright Microsoft Corporation. Driver package catalogs and signatures are preserved. This application does not disable driver signature enforcement, replace drivers automatically, or install any driver at startup.
+
+Installing a driver requires a separate user action and Windows administrator authorization. Driver installation is separate from programming-component installation. J-Link Commander, Simplicity Commander, and STM32CubeProgrammer remain external vendor tools.

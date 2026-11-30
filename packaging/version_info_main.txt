@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(2, 1, 0, 0),
-    prodvers=(2, 1, 0, 0),
+    filevers=(3, 2, 0, 0),
+    prodvers=(3, 2, 0, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -16,11 +16,11 @@ VSVersionInfo(
         [
           StringStruct('CompanyName', '元思科技'),
           StringStruct('FileDescription', 'Ys元思烧录平台'),
-          StringStruct('FileVersion', '2.1.0.0'),
+          StringStruct('FileVersion', '3.2.0.0'),
           StringStruct('InternalName', 'ESP32Flasher'),
           StringStruct('OriginalFilename', 'Ys元思烧录平台.exe'),
           StringStruct('ProductName', 'Ys元思烧录平台'),
-          StringStruct('ProductVersion', '2.1.0.0')
+          StringStruct('ProductVersion', '3.2.0.0')
         ]
       )
     ]),

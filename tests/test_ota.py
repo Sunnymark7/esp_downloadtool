@@ -1,5 +1,7 @@
 """真实 OTA 编排配合隔离网络替身；不连接或写入任何实物设备。"""
 import json
+from http.client import IncompleteRead
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import sys
 import tempfile
@@ -82,7 +84,9 @@ class OtaTests(unittest.TestCase):
         wifi = FakeWifi(); wifi.ssid = "Yshand_1234"
         correct = info(version="2.0.0", imageSha256="78"*32, partition="app1")
         candidates = [info(), {**correct, "bootState": "pending"}, {**correct, "imageSha256": "bad"},
-                      {**correct, "mac": "wrong"}, {**correct, "partition": "app0"}, correct]
+                      {**correct, "mac": "wrong"}, {**correct, "partition": "app0"},
+                      {**correct, "partition": None}, {**correct, "partition": "unknown"},
+                      {**correct, "ok": False}, correct]
         with patch.object(ota, "_request", side_effect=[(200,item) for item in candidates]), patch.object(ota.time, "sleep"):
             result = ota._wait_verified("2.0.0", "78"*32, info(), wifi, "Yshand_1234", "temporary")
         self.assertEqual(result, correct)
@@ -93,10 +97,11 @@ class OtaTests(unittest.TestCase):
         with patch.object(ota, "_request", side_effect=[OSError("reboot"),(200,correct)]), patch.object(ota.time, "sleep"):
             self.assertEqual(ota._wait_verified("2.0.0", "78"*32, info(), wifi, "Yshand_1234", "temporary"), correct)
 
-    def run_fake_batch(self, **overrides):
+    def run_fake_batch(self, *, expected_macs=None, **overrides):
         wifi, events = FakeWifi(), []
         defaults = {"_connect": info(), "_login": "fresh-token", "_request": (200,{"ok":True,"chip":"ESP32-S3","maxSize":6553600}),
-                    "_upload": {"ok":True}, "_wait_verified": info(version="2.0.0",partition="app1")}
+                    "_upload": {"ok":True}, "_confirm_upload_target": None,
+                    "_wait_verified": info(version="2.0.0",partition="app1")}
         defaults.update(overrides)
         patches = [patch.object(ota,"Wifi",return_value=wifi)]
         for name,value in defaults.items():
@@ -106,7 +111,7 @@ class OtaTests(unittest.TestCase):
             for p in patches:
                 mocked = p.start(); mocks[p.attribute] = mocked
             results = ota.run_batch(["Yshand_1234"], self.path, output_path=self.temp.name,
-                                    callback=lambda kind,data: events.append((kind,data)))
+                                    callback=lambda kind,data: events.append((kind,data)), expected_macs=expected_macs)
         finally:
             for p in reversed(patches): p.stop()
         return results,wifi,events,mocks
@@ -124,6 +129,7 @@ class OtaTests(unittest.TestCase):
 
     def test_busy_or_oversize_never_uploads(self):
         for overrides in [{"_connect":info(busy=True)}, {"_connect":info(maintenance=True)},
+                          {"_connect":info() | {"partition": "unknown"}},
                           {"_request":(200,{"ok":True,"chip":"ESP32-S3","maxSize":1})}]:
             result,wifi,_,mocks = self.run_fake_batch(**overrides)
             self.assertFalse(result[0].ok)
@@ -141,12 +147,94 @@ class OtaTests(unittest.TestCase):
         mocks["_wait_verified"].assert_called_once()
         self.assertTrue(any(kind=="warning" for kind,_ in events))
 
+    def test_truncated_http_upload_response_is_verified_without_reupload(self):
+        results, _, _, mocks = self.run_fake_batch(_upload=IncompleteRead(b'{"ok":'))
+        self.assertTrue(results[0].ok)
+        mocks["_upload"].assert_called_once()
+        mocks["_wait_verified"].assert_called_once()
+
+    def test_same_ssid_different_mac_never_uploads(self):
+        other_mac = "11:22:33:44:12:34"
+        results, _, _, mocks = self.run_fake_batch(expected_macs={"Yshand_1234": other_mac})
+        self.assertIn("扫描记录不一致", results[0].error)
+        mocks["_login"].assert_not_called()
+        mocks["_upload"].assert_not_called()
+
+        wifi = FakeWifi()
+        wifi.ssid = "Yshand_1234"
+        with patch.object(ota, "_request", return_value=(200, info() | {"mac": other_mac})):
+            with self.assertRaisesRegex(ota.BatchOtaError, "目标身份"):
+                ota._confirm_upload_target(wifi, wifi.ssid, info())
+
+    def test_changed_firmware_is_rejected_before_opening_wifi(self):
+        with patch.object(ota, "Wifi") as wifi:
+            with self.assertRaisesRegex(ota.BatchOtaError, "导入后已变更"):
+                ota.run_batch(["Yshand_1234"], self.path, output_path=self.temp.name, expected_sha256="0" * 64)
+        wifi.assert_not_called()
+
     def test_cancel_before_start_never_uploads(self):
         wifi = FakeWifi(); stop = threading.Event(); stop.set()
         with patch.object(ota,"Wifi",return_value=wifi), patch.object(ota,"_upload") as upload:
             self.assertEqual(ota.run_batch(["Yshand_1234"],self.path,output_path=self.temp.name,stop_event=stop),[])
             upload.assert_not_called()
+        self.assertEqual(wifi.history, [("close",)])
+
+    def test_report_preflight_failure_never_opens_wifi(self):
+        with patch.object(ota, "save_report", side_effect=PermissionError("report denied")), patch.object(ota, "Wifi") as wifi:
+            with self.assertRaisesRegex(PermissionError, "report denied"):
+                ota.run_batch(["Yshand_1234"], self.path, output_path=self.temp.name)
+        wifi.assert_not_called()
+
+    def test_report_failure_after_verified_upload_keeps_result(self):
+        save = ota.save_report
+        writes = []
+
+        def fail_later(path, report):
+            writes.append(path)
+            if len(writes) > 1:
+                raise PermissionError("report denied")
+            save(path, report)
+
+        with patch.object(ota, "save_report", side_effect=fail_later):
+            results, _, events, _ = self.run_fake_batch()
+        self.assertTrue(results[0].ok)
+        self.assertEqual(events[-1][0], "done")
+        self.assertIn("report denied", events[-1][1]["warning"])
+
+    def test_network_restore_failure_is_part_of_final_result(self):
+        with patch.object(FakeWifi, "connect", side_effect=ota.WifiError("连接失败")):
+            results, wifi, events, _ = self.run_fake_batch()
+        self.assertTrue(results[0].ok)
         self.assertEqual(wifi.history[-1], ("close",))
+        self.assertIn("请手动连接", events[-1][1]["warning"])
+
+    def test_ota_http_never_forwards_token_to_redirect_target(self):
+        seen = []
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append((self.path, self.headers.get("Authorization")))
+                if self.path == "/api/ota":
+                    self.send_response(302)
+                    self.send_header("Location", "/other")
+                else:
+                    self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"{}")
+
+            def log_message(self, *_):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Handler) as server:
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                with patch.object(ota, "BASE_URL", f"http://127.0.0.1:{server.server_port}"):
+                    self.assertEqual(ota._request("/api/ota", "token")[0], 302)
+                self.assertEqual(seen, [("/api/ota", "Bearer token")])
+            finally:
+                server.shutdown()
+                worker.join()
 
     def test_discovery_only_reads_and_restores(self):
         wifi,events = FakeWifi(),[]

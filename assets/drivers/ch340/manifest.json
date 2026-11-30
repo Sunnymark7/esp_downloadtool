@@ -1,0 +1,19 @@
+{
+  "name": "ch340",
+  "architecture": "Windows x64",
+  "source": "WCH official CH341SER.ZIP; top-level INF and driver binaries, unchanged",
+  "officialPage": "https://www.wch.cn/downloads/CH341SER_ZIP.html",
+  "archiveSha256": "a7b08baaaf9b0e8548ffbab2a91fab8c75595f8d63a42a490fbf3fd1e747e21c",
+  "files": {
+    "CH341M64.sys": "8f4b63a7366f1d71ce1a4740488485d3cfba80eb13a0aec619e11ec917df8dd0",
+    "CH341PORTS.DLL": "7e2169a614c608475921c45ca9d73ad63cb3bc82b2198197e6aecb969b9ed0e4",
+    "CH341PORTSA64.DLL": "16ad9a058df6b58ce8259e086275b81f663f43202a2b7f0da7a634c356203e1d",
+    "CH341PT.DLL": "4fae54a4cc5cbfd5bd0a59b6aff3f888bebeb3c78521dadcdd1247b40012c580",
+    "CH341PTA64.DLL": "9f8b6dbe2b81a720184f0a0a269e17a90ed6da9ecbb3fa3d9fa32d2b95ab1adc",
+    "CH341S64.sys": "a8cb7cf5050f9d14106b27d45d50dfb85f6cb119c0e871e673743ad62ecaeed0",
+    "CH341S98.SYS": "ef2afbb2679added712555ed8d99eb79c365526503d646f972be81899a65154c",
+    "CH341SER.CAT": "b44f551843d0e36319ab4e911d4579a866b175201980daa9e8973919ad3fb1fe",
+    "CH341SER.INF": "fb573086ee1b6f65d68a330cc4b48350439e3327c85292fc455b3588dff053a3",
+    "CH341SER.sys": "2e8a6011677450461adc019a3bcc1829424924cf0ee91906ce0e05ccecff370f"
+  }
+}

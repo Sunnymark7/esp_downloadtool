@@ -1,0 +1,22 @@
+{
+  "name": "jlink",
+  "architecture": "Windows x64",
+  "source": "SEGGER J-Link V9.54 USBDriver/x64",
+  "officialPage": "https://www.segger.com/products/debug-probes/j-link/tools/j-link-sdk/",
+  "files": {
+    "dpinst_x64.exe": "31f03aee5669f0a3942a578252b273da553343111bae715130e5ea86d0f591a8",
+    "JLink.cat": "65d4679919d21b72f0a75bd28d337054ad6576187455342845d251da01b38e60",
+    "JLink.inf": "83e6938ca8e7fd6a37f495cf5b4fea8ac6e12f450f161db8a5fd4d3246d1d717",
+    "JLinkCDC.cat": "b17cff77caa0a6b79ffd4b714b957efee0a0236102b906f3b8f49ea705152aac",
+    "JLinkCDC.inf": "e80762ccb91eb94021e910cd18ea8ca4919a0dc4aecbcf2fb1b93dfa39cac35b",
+    "JLinkCDC.sys": "ab2455c95f26c63ce6408e03d62b7a623891454f35492d7eb1e459c1e6dcecc7",
+    "JLinkWinUSB.cat": "37bfa8a8d4b82f37019f3eb73f3b5656cb651bebe8a19d5159f8c7d03a0eba8b",
+    "JLinkWinUSB.inf": "55baf62898802638e9ac0952ce41eb501367001506e629f84268069c03c6e244",
+    "JLinkx64.sys": "28ae9b0b52dccab7f38cd78b1f0e0bb4cfcc884a40334c89422c453874e35e29",
+    "WdfCoInstaller01011.dll": "49fed49af816afc8b84687c1f2c0c78fe8452042e4a07783644e188059e70c0a",
+    "amd64/WdfCoInstaller01009.dll": "67194eea4af4bbcab62a5f0db92ba0087770dea09cd662cc5a015e539ed9bb3a",
+    "amd64/winusbcoinstaller2.dll": "fe577ea9a2402672c9c365a23659c1c166f6630344e8acfbadfe5aeffc0590a3",
+    "x86/WdfCoInstaller01009.dll": "a46e7e7792edd06e4619243757660c31ca15f3e572202ef21bc1c5b91bb6ad89",
+    "x86/winusbcoinstaller2.dll": "300fd06207dfd8e82926c2f8ad8565661bc1d8d56a8d740d597455fa01e3b132"
+  }
+}

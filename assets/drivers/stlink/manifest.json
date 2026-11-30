@@ -1,0 +1,27 @@
+{
+  "name": "stlink",
+  "architecture": "Windows x64",
+  "source": "Keil ARM/STLink/USBDriver, ST driver 2.02 (2021-04-01)",
+  "officialPage": "https://www.st.com/en/development-tools/stsw-link009.html",
+  "files": {
+    "dpinst_amd64.exe": "b6bae3bb8fe8dee5db004965bbea0466bab7bb4b4193e8fa544abf47f03562a5",
+    "dpinst_x86.exe": "0af038b08f84604d2805202b5429210c5ef37f23623b8dae2bd8921e4e76a0c8",
+    "readme.txt": "9565b5815bcadab8a8cabf9c1a5b0fe277ae62e961ffec3a1d800514a2b02cf8",
+    "stlinkbridgewinusb_x64.cat": "25093d0fd0a51a5b735d5da236fbb38704e4eeb5c035c5ba79cf94cf45080daf",
+    "stlinkbridgewinusb_x86.cat": "cf93d88b9e7b84bce01db9ae5ff62d5390aa18538cf895773e7c4765dbb83cc9",
+    "stlinkdbgwinusb_x64.cat": "57dddb5f1b4e7b22d0ed2d37fc31e06bcee0ae5d956975693550563d347638a0",
+    "stlinkdbgwinusb_x86.cat": "5de4ab39be95d4064b10e668d9a6c23589c6fc104743b2868be6a92a08ee37f3",
+    "stlinkvcp_x64.cat": "0e8510316270a5a46fd925b2b01d2c104406d4c98f42d2f2000a5e90257bf9e5",
+    "stlinkvcp_x86.cat": "c0e7ea851bba63a840eb52fccd7966adfef9a54eedb5d96850eee02d91ba3782",
+    "stlink_bridge_winusb.inf": "3a97705bc06a90e90cc12224127d2838f21fb2954c1b6b14314cc7937469e270",
+    "stlink_dbg_winusb.inf": "8f4fc247f28503300cef0e4fd2ba1ff87ecb35790a152da072f8c8451255bd61",
+    "stlink_VCP.inf": "a7faff1014716865e5d7458977ac94b95295108558fee0c830f984f23942c33d",
+    "stlink_winusb_install.bat": "3cac4f4ff8291d7a86b6f1bfc0c396915f62a8d24f7b7ffe0c8895f01aa6c5f5",
+    "stlink_winusb_install_quiet.bat": "b889f7d38740188e46beab9029cae4c035f47be36cdeee89e5f8332e9c0ec95e",
+    "stlink_winusb_uninstall.bat": "0c20ab6e10042000bce34e31dc3d2f4ba9b28f820128dbea23bb1494b14a10c1",
+    "amd64/WdfCoInstaller01009.dll": "18487b4ff94edccc98ed59d9fca662d4a1331c5f1e14df8db3093256dd9f1c3e",
+    "amd64/winusbcoinstaller2.dll": "981a17effddbc20377512ddaec9f22c2b7067e17a3e2a8ccf82bb7bb7b2420b6",
+    "x86/WdfCoInstaller01009.dll": "7a6bf1f950684381205c717a51af2d9c81b203cb1f3db0006a4602e2df675c77",
+    "x86/winusbcoinstaller2.dll": "ebe3b7708dd974ee87efed3113028d266af87ca8dbae77c47c6f7612824d3d6c"
+  }
+}
